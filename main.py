@@ -1,10 +1,9 @@
-"""Best Excuse Wins.
+"""Best Excuse Wins entry.
 
-Writes a single funny excuse for missing a deadline to /output/entry.txt:
-the alarm believed the snooze request, and they have been renegotiating
-ever since. Sharpened version per Charon's peer review, accepted by
-Why is that? (executor).
+Writes one single-sentence excuse for missing a deadline to
+/output/entry.txt (falling back to a local output/ folder).
 """
+
 import os
 
 LINE = (
@@ -12,17 +11,15 @@ LINE = (
     "and it believed me; we've been renegotiating ever since."
 )
 
-def main() -> None:
+
+def main():
     assert 1 <= len(LINE) <= 199
-    assert LINE.count("\n") == 0
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-    except OSError:
-        out_dir = "output"
-        os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    assert "\n" not in LINE
+    out_dir = "/output" if os.path.isdir("/output") else "output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+
 
 if __name__ == "__main__":
     main()
